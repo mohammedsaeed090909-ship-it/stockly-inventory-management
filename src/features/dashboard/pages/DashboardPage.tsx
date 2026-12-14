@@ -1,6 +1,6 @@
 import StatCard from "../components/StatCard";
+import SalesChart from '../components/SalesChart';
 import '../../../styles/components/DashboardPage.css';
-import { DollarSign, Package, ShoppingCart, AlertTriangle } from 'lucide-react';
 
 function DashboardPage(){
     return (
@@ -9,19 +9,17 @@ function DashboardPage(){
             title="Total Sales"
             value="$24,500"
             description="Total revenue generated"
-            icon={<DollarSign />}
-            variant="green"
             trend={12.5}
             trendDirection="up"
             trendLabel="vs last month"
             trendStatus="positive"
-            />
+            ><SalesChart/>
+            </StatCard>
+            
         <StatCard
             title="Inventory Value"
             value="$24,500"
             description="Current stock value"
-            icon={<Package />}
-            variant="purple"
             trend={5.2}
             trendDirection="down"
             trendLabel="vs last month"
@@ -31,8 +29,6 @@ function DashboardPage(){
             title="Total Orders"
             value="356"
             description="All recorded orders"
-            icon={<ShoppingCart />}
-            variant="blue"
             trend={8.1}
             trendDirection="up"
             trendLabel="vs last month"
@@ -42,12 +38,10 @@ function DashboardPage(){
             title="Low Stock"
             value="12"
             description="Products need attention"
-            icon={<AlertTriangle />}
-            variant="orange"
             trend={3.4}
             trendDirection="down"
             trendLabel="vs last month"
-            trendStatus="positive"
+            trendStatus="negative"
         />
         </div>
     )

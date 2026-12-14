@@ -1,0 +1,54 @@
+
+.sales-chart {
+  width: 100%;
+  height: 260px;
+}
+
+.sales-chart .recharts-cartesian-grid-horizontal line {
+  stroke: #ebebeb;
+  stroke-dasharray: 3 3;
+}
+
+.sales-chart .recharts-cartesian-axis-line,
+.sales-chart .recharts-cartesian-axis-tick-line {
+  display: none;
+}
+
+.sales-chart .recharts-cartesian-axis-tick-value {
+  fill: #737373;
+  font-size: 12px;
+}
+
+.sales-chart .recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.sales-chart .recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border: 1px solid #ebebeb !important;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.sales-chart .recharts-tooltip-label {
+  color: #737373;
+  margin-bottom: 4px;
+}
+
+.sales-chart .recharts-tooltip-item {
+  color: #171717 !important;
+}
+.sales-chart-gradient-start {
+  stop-color: #171717;
+  stop-opacity: 0.8;
+}
+
+.sales-chart-gradient-end {
+  stop-color: #171717;
+  stop-opacity: 0;
+}
+
+.sales-chart-area {
+  stroke: #171717;
+  fill: url(#colorSales);
+}

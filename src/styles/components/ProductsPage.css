@@ -1,0 +1,137 @@
+.products-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.products-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.products-header h1 {
+  margin: 0;
+  color: #171717;
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.products-header p {
+  margin: 6px 0 0;
+  color: #737373;
+  font-size: 13px;
+}
+
+.add-product-button {
+  padding: 10px 16px;
+  border: 1px solid #171717;
+  border-radius: 6px;
+  background-color: #171717;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.add-product-button:hover {
+  background-color: #333333;
+}
+.products-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.products-search {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid #ebebeb;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #171717;
+  font-size: 13px;
+  outline: none;
+}
+
+.products-search:focus {
+  border-color: #a3a3a3;
+}
+
+.products-filter {
+  min-width: 170px;
+  padding: 10px 14px;
+  border: 1px solid #ebebeb;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #737373;
+  font-size: 13px;
+  outline: none;
+}
+.products-table-container {
+  overflow-x: auto;
+  background-color: #ffffff;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.products-table th,
+.products-table td {
+  padding: 16px;
+  border-bottom: 1px solid #ebebeb;
+  font-size: 13px;
+}
+
+.products-table th {
+  color: #737373;
+  font-weight: 500;
+  background-color: #fafafa;
+}
+
+.products-table td {
+  color: #171717;
+}
+
+.products-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.product-action-button {
+  padding: 6px 10px;
+  border: 1px solid #ebebeb;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #171717;
+  font-size: 12px;
+}
+
+.product-action-button:hover {
+  background-color: #fafafa;
+}
+.product-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.product-status.in-stock {
+  background-color: #f0fdf4;
+  color: #297a3a;
+}
+.product-status.low-stock {
+  background-color: #fffbeb;
+  color: #b45309;
+}
+.product-status.out-of-stock {
+  background-color: #fef2f2;
+  color: #dc2626;
+}

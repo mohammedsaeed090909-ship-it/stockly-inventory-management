@@ -1,4 +1,5 @@
 
+import { NavLink } from 'react-router-dom';
 import '../../styles/components/Sidebar.css';
 
 function Sidebar() {
@@ -15,10 +16,26 @@ function Sidebar() {
             <span className="sidebar-section-title">WORKSPACE</span>
 
             <nav className="sidebar-nav">
-            <a href="#" className="sidebar-link active">
-                <span className="sidebar-link-icon">▦</span>
-                <span>Overview</span>
-            </a>
+            <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+                `sidebar-link ${isActive ? 'active' : ''}`
+            }
+            >
+            <span className="sidebar-link-icon">▦</span>
+            <span>Overview</span>
+            </NavLink>
+
+            <NavLink
+            to="/products"
+            className={({ isActive }) =>
+                `sidebar-link ${isActive ? 'active' : ''}`
+            }
+            >
+            <span className="sidebar-link-icon">▤</span>
+            <span>Products</span>
+            </NavLink>
             </nav>
         </div>
 
