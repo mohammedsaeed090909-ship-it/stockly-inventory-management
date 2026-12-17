@@ -27,7 +27,7 @@ interface ProductsResponse {
         }),
         searchProducts: builder.query<
         ProductsResponse,
-        { search: string; page: number }
+        { search: string; page: number } 
         >({
         query: ({ search, page }) => {
             const limit = 10;
@@ -36,7 +36,26 @@ interface ProductsResponse {
             return `products/search?q=${search}&limit=${limit}&skip=${skip}`;
         },
         }),
+        getCategories: builder.query<string[], void>({
+        query: () => 'products/category-list',
+        }),
+getProductsByCategory: builder.query<
+  ProductsResponse,
+  { category: string; page: number }
+>({
+  query: ({ category, page }) => {
+    const limit = 10;
+    const skip = (page - 1) * limit;
+
+    return `products/category/${category}?limit=${limit}&skip=${skip}`;
+  },
+}),
     }),
 });
 
-export const {useGetProductsQuery,useSearchProductsQuery,} = productsApi;
+export const {
+    useGetProductsQuery,
+    useSearchProductsQuery,
+    useGetCategoriesQuery,
+    useGetProductsByCategoryQuery,
+} = productsApi;

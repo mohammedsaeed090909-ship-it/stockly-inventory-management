@@ -1,6 +1,6 @@
 import '../../../styles/components/ProductsPage.css';
 import { useEffect, useState } from 'react';
-import { useGetProductsQuery, useSearchProductsQuery } from '../../../services/productsApi';
+import { useGetProductsQuery, useSearchProductsQuery,useGetCategoriesQuery, useGetProductsByCategoryQuery } from '../../../services/productsApi';
 
 
 
@@ -9,6 +9,14 @@ function ProductsPage() {
     const [currentPage, setCurrentPage] = useState(1);
     const [search, setSearch] = useState('');
     const [debouncedSearch, setDebouncedSearch] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('all');
+    const [selectedStockStatus, setSelectedStockStatus] = useState('all');
+
+    const {
+    data: categories,
+    isLoading: isCategoriesLoading,
+    } = useGetCategoriesQuery();
+    
     useEffect(() => {
     const timer = setTimeout(() => {
         setDebouncedSearch(search);
@@ -17,20 +25,60 @@ function ProductsPage() {
     return () => clearTimeout(timer);
     }, [search]);
 const isSearching = debouncedSearch.trim().length > 0;
+const isFilteringByCategory = selectedCategory !== 'all';
+
 const productsQuery = useGetProductsQuery(currentPage, {
-  skip: isSearching,
+  skip: isSearching || isFilteringByCategory,
 });
 
 const searchQuery = useSearchProductsQuery(
   { search: debouncedSearch.trim(), page: currentPage },
   { skip: !isSearching },
 );
+const categoryQuery = useGetProductsByCategoryQuery(
+  {
+    category: selectedCategory,
+    page: currentPage,
+  },
+  {
+    skip: !isFilteringByCategory || isSearching,
+  },
+);
 
-const { data, isLoading, isError, isFetching } = isSearching
+const activeQuery = isSearching
   ? searchQuery
-  : productsQuery;
+  : isFilteringByCategory
+    ? categoryQuery
+    : productsQuery;
+
+const { data, isLoading, isError, isFetching } = activeQuery;
+
+
+
     const totalPages = data ? Math.ceil(data.total / 10) : 0;
 
+    const filteredProducts = data?.products.filter((product) => {
+    if (selectedStockStatus === 'all') {
+        return true;
+    }
+
+    if (selectedStockStatus === 'in-stock') {
+        return product.stock > LOW_STOCK_THRESHOLD;
+    }
+
+    if (selectedStockStatus === 'low-stock') {
+        return (
+        product.stock > 0 &&
+        product.stock <= LOW_STOCK_THRESHOLD
+        );
+    }
+
+    if (selectedStockStatus === 'out-of-stock') {
+        return product.stock === 0;
+    }
+
+    return true;
+    });
     if (isLoading) {
     return <p>Loading products...</p>;
     }
@@ -62,12 +110,36 @@ const { data, isLoading, isError, isFetching } = isSearching
         }}
         />
 
-        <select className="products-filter">
-            <option value="all">All Categories</option>
+        <select
+        className="products-filter"
+        value={selectedCategory}
+        onChange={(e) => {
+            setSelectedCategory(e.target.value);
+            setCurrentPage(1);
+        }}
+        >
+        <option value="all">All Categories</option>
+
+        {!isCategoriesLoading &&
+            categories?.map((category) => (
+            <option key={category} value={category}>
+                {category}
+            </option>
+            ))}
         </select>
 
-        <select className="products-filter">
-            <option value="all">All Stock Status</option>
+        <select
+        className="products-filter"
+        value={selectedStockStatus}
+        onChange={(e) => {
+            setSelectedStockStatus(e.target.value);
+            setCurrentPage(1);
+        }}
+        >
+        <option value="all">All Stock Status</option>
+        <option value="in-stock">In Stock</option>
+        <option value="low-stock">Low Stock</option>
+        <option value="out-of-stock">Out of Stock</option>
         </select>
         </div>
 
@@ -85,7 +157,14 @@ const { data, isLoading, isError, isFetching } = isSearching
             </tr>
             </thead>
             <tbody>
-            {data?.products.map((product) =>{
+            {filteredProducts?.length === 0 && (
+                <tr>
+                    <td colSpan={7} className="empty-products">
+                    No products found.
+                    </td>
+                </tr>
+            )}
+            {filteredProducts?.map((product) => {
             const status =
                 product.stock === 0
                 ? 'Out of Stock'
@@ -118,6 +197,13 @@ const { data, isLoading, isError, isFetching } = isSearching
                 </tr>
                 );
             })}
+            {filteredProducts?.length === 0 && (
+            <tr>
+                <td colSpan={7} className="empty-products">
+                No products found.
+                </td>
+            </tr>
+            )}
             </tbody>
         </table>
         <div className="pagination">
