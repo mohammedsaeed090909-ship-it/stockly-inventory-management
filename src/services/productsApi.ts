@@ -50,12 +50,25 @@ getProductsByCategory: builder.query<
     return `products/category/${category}?limit=${limit}&skip=${skip}`;
   },
 }),
+
+addProduct: builder.mutation<
+  Product,
+  Pick<Product, 'title' | 'sku' | 'category' | 'price' | 'stock'>
+>({
+  query: (newProduct) => ({
+    url: 'products/add',
+    method: 'POST',
+    body: newProduct,
+  }),
+}),
+
     }),
 });
 
 export const {
-    useGetProductsQuery,
-    useSearchProductsQuery,
-    useGetCategoriesQuery,
-    useGetProductsByCategoryQuery,
+  useGetProductsQuery,
+  useSearchProductsQuery,
+  useGetCategoriesQuery,
+  useGetProductsByCategoryQuery,
+  useAddProductMutation,
 } = productsApi;
